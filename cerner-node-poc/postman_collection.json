@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Cerner Node POC",
+    "_postman_id": "cerner-node-poc-v1",
+    "description": "SMART on FHIR REST API — Cerner EHR integration POC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/health",
+            "description": "Verify the server is running."
+          }
+        },
+        {
+          "name": "Login (Start OAuth Flow)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/login",
+            "description": "Redirects browser to Cerner authorization. Open this URL in a browser — do not use Postman for this step as it requires user interaction at Cerner's login portal."
+          }
+        },
+        {
+          "name": "OAuth Callback (handled by Cerner)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/auth/callback",
+            "description": "Cerner calls this after login. The server validates state, exchanges code for token, and stores session. You do not call this manually.",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patient",
+      "item": [
+        {
+          "name": "Get Patient Demographics",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient",
+            "description": "Returns simplified patient demographics: id, name, gender, birthDate, mrn, phone, address, language."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Allergies",
+      "item": [
+        {
+          "name": "Get Allergies",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/allergies",
+            "description": "Returns allergy intolerances for the authenticated patient."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Conditions",
+      "item": [
+        {
+          "name": "Get Conditions",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/conditions",
+            "description": "Returns active and historical conditions/diagnoses."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medications",
+      "item": [
+        {
+          "name": "Get Medications",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/medications",
+            "description": "Returns medication requests: name, status, intent, authoredOn, dosage, requester."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Observations",
+      "item": [
+        {
+          "name": "Get All Observations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/observations",
+            "description": "Returns all observations for the patient."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vitals",
+      "item": [
+        {
+          "name": "Get Vital Signs",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/vitals",
+            "description": "Returns vital signs filtered by LOINC codes: Blood Pressure, Heart Rate, Respiratory Rate, Temperature, Height, Weight, BMI."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Labs",
+      "item": [
+        {
+          "name": "Get Lab Results",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/labs",
+            "description": "Returns laboratory observations (category=laboratory)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "Get Appointments",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/appointments",
+            "description": "Returns appointments: status, service type, start/end times, participants."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Encounters",
+      "item": [
+        {
+          "name": "Get Encounters",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/encounters",
+            "description": "Returns encounters: status, class, type, period, location."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Procedures",
+      "item": [
+        {
+          "name": "Get Procedures",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/procedures",
+            "description": "Returns procedures performed on the patient."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Immunizations",
+      "item": [
+        {
+          "name": "Get Immunizations",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/patient/immunizations",
+            "description": "Returns immunization records: vaccine, date, lot number, site, route."
+          }
+        }
+      ]
+    }
+  ]
+}
